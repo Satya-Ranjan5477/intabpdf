@@ -35,7 +35,9 @@
     "dist:win": "npm run build:desktop && electron-builder --win",
     "dist:linux": "npm run build:desktop && electron-builder --linux"
   },
-  "dependencies": {},
+  "dependencies": {
+    "docx": "^9.16.2"
+  },
   "devDependencies": {
     "@capacitor/android": "^8.5.3",
     "@capacitor/app": "^8.1.2",

@@ -5,7 +5,7 @@
  */
 export function getCleanBaseName(fileName: string): string {
   if (!fileName) return '';
-  return fileName.replace(/\.(pdf|jpe?g|png|webp|gif|bmp|txt|zip)$/i, '').trim();
+  return fileName.replace(/\.(pdf|jpe?g|png|webp|gif|bmp|txt|zip|docx)$/i, '').trim();
 }
 
 /**
@@ -39,6 +39,9 @@ export function getDefaultOutputBaseName(
       if (stagedFiles.length > 1) return 'extracted-texts';
       return firstFile ? `extracted-${firstFile}` : 'extracted-text';
 
+    case 'pdf-to-word':
+      return firstFile ? `converted-${firstFile}` : 'converted-document';  
+
     case 'images-to-pdf':
       return 'images-to-pdf';
 
@@ -70,6 +73,9 @@ export function getOutputExtension(
   }
   if (toolId === 'extract-text' || outputName.toLowerCase().endsWith('.txt')) {
     return '.txt';
+  }
+  if (toolId === 'pdf-to-word' || outputName.toLowerCase().endsWith('.docx')) {
+    return '.docx';
   }
   if (toolId === 'pdf-to-images') {
     if (outputName.toLowerCase().endsWith('.png')) return '.png';

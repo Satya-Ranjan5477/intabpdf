@@ -432,6 +432,8 @@ export default function ToolResultCard({
               ? 'Save ZIP'
               : isTextOutput
               ? 'Save TXT'
+              : outputExtension === '.docx'
+              ? 'Save Word'
               : outputExtension === '.png'
               ? 'Save PNG'
               : outputExtension === '.jpg' || outputExtension === '.jpeg'

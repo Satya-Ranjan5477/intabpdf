@@ -266,6 +266,8 @@ export default function ToolPage(): ReactNode {
     try {
       const mimeType = isZipOutput
         ? 'application/zip'
+        : outputExtension === '.docx'
+        ? 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
         : outputExtension === '.txt'
         ? 'text/plain;charset=utf-8'
         : outputExtension === '.png'
